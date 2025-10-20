@@ -28,4 +28,5 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
     """, nativeQuery = true)
     List<Movie> findByGenreNative(String genre);
 
+
 }
