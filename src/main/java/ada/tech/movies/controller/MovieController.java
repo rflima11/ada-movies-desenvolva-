@@ -2,6 +2,8 @@ package ada.tech.movies.controller;
 
 import ada.tech.movies.model.Movie;
 import ada.tech.movies.repository.MovieRepository;
+import ada.tech.movies.spec.MovieSpecification;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,11 +19,19 @@ public class MovieController {
     }
 
     @GetMapping
-    public List<Movie> getMovies(@RequestParam(required = false) String genre) {
-        if (genre == null) {
-            return movieRepository.findAll();
-        }
-        return movieRepository.findByGenreNative(genre);
+    public List<Movie> getMovies(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) String genre,
+            @RequestParam(name = "release_date", required = false) String releaseDate,
+            @RequestParam(name = "image_url", required = false) String imageUrl,
+            @RequestParam(required = false) String description
+    ) {
+
+        Specification<Movie> spec = MovieSpecification.findByCriteria(
+                title, genre, releaseDate, imageUrl, description
+        );
+
+        return movieRepository.findAll(spec);
     }
 
     @PostMapping
